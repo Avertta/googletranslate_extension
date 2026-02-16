@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "In-Place Translation",
+  "version": "2.0.0",
+  "description": "Draggable overlay for in-place DOM text translation",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": [
+    "https://translate.argosopentech.com/*",
+    "https://api.mymemory.translated.net/*"
+  ],
+  "action": {"default_title": "Toggle Translation Frame"},
+  "background": {"service_worker": "background.js"},
+  "content_scripts": [
+    {"matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle"}
+  ]
+}
